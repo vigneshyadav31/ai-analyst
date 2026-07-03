@@ -1,0 +1,16 @@
+{
+  "name": "ai-analyst",
+  "version": "1.0.0",
+  "description": "AI Analyst — run backend + frontend together",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,magenta \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "start": "concurrently -n backend,frontend -c blue,magenta \"npm --prefix backend start\" \"npm --prefix frontend run preview\"",
+    "ingest": "npm --prefix backend run ingest",
+    "eval": "npm --prefix backend run eval",
+    "setup": "npm --prefix backend install && npm --prefix frontend install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

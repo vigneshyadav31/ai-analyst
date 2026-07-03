@@ -1,0 +1,135 @@
+﻿
+##############################################################################
+# act17_first_api_call.py
+##############################################################################
+Lines of crisp logic in rhythm take hold,
+As stories in syntax and spices unfold.
+
+SHIP THIS: a working script that called the Gemini API from code, with 'Dilip' in the output.
+
+##############################################################################
+# act18_make_it_do_something.py
+##############################################################################
+======================================================================
+SHIP THIS - assistant that fetches REAL data via tools
+======================================================================
+
+Q: Should I carry an umbrella in Mumbai today?
+   [tool] get_weather({'city': 'Mumbai'}) -> {'city': 'Mumbai, India', 'temp_c': 27.4, 'precip_mm': 0.1}
+A: Yes, you should carry an umbrella in Mumbai today. There is a light drizzle, so it would be wise to be prepared.
+
+Q: What's the capital and population of Japan?
+   [tool] get_country({'name': 'Japan'}) -> {'country': 'Japan', 'capital': 'Tokyo', 'region': 'East Asia & Pacific'}
+A: The capital of Japan is Tokyo, and it has a population of approximately 123,975,371 people.
+
+##############################################################################
+# act19_chat_with_pdf.py
+##############################################################################
+Loaded 'handbook.md' -> 5 chunks | embedding mode: gemini
+
+======================================================================
+SHIP THIS - ask-my-document with source chunks
+======================================================================
+
+Q: How many days of annual leave do I get and how far in advance must I request it?
+A: Full-time employees accrue 18 days of paid annual leave per year and must request it at least 7 days in advance [chunk 0].
+   retrieved: chunk 0, chunk 1, chunk 3  | top score 0.69  | grounded=True
+
+Q: Can I work fully remote, and what's the home-office allowance?
+A: Fully remote arrangements require director approval and are reviewed every 6 months [chunk 1]. The company provides a one-time INR 15,000 home-office setup allowance [chunk 1, chunk 2].
+   retrieved: chunk 1, chunk 2, chunk 3
+
+##############################################################################
+# act20_ground_the_truth.py
+##############################################################################
+39 chunks | embedding mode: gemini
+
+======================================================================
+SHIP THIS - grounded answers (in-scope cite, out-of-scope refuse)
+======================================================================
+
+-- IN SCOPE (should answer + cite a chunk) --
+
+Q: How many moons does Jupiter have, roughly, and what is its Great Red Spot?
+A: Jupiter has at least 115 moons [chunk 14]. The Great Red Spot is a giant storm that has been recorded since 1831 [chunk 12, chunk 13].
+   source: Wikipedia:Jupiter | grounded=True
+
+Q: Why does Saturn have such prominent rings?
+A: Not in the documents.
+   source: Wikipedia:Saturn | grounded=False
+
+Q: What makes Mars appear red?
+A: Mars is known as the "Red Planet" for its orange-red appearance [chunk 0].
+   source: Wikipedia:Mars |
+
+##############################################################################
+# act21_extraction_pipeline.py
+##############################################################################
+broken.txt   -> FLAGGED (not a valid invoice)  vendor=None total=0
+
+============================================================
+SHIP THIS: 4 docs -> 1 clean CSV (3 valid invoices).
+Flagged (couldn't parse as invoice): ['broken.txt']
+Saved -> outputs/act21_invoices.csv
+
+##############################################################################
+# act22_mini_agent.py
+##############################################################################
+Final Answer: 54393624
+======================================================================
+SHIP THIS: agent answered a multi-step question via 2+ tools.
+Final Answer: 54393624
+
+##############################################################################
+# act23_memory.py
+##############################################################################
+reloaded facts from disk: {'name': 'Dilip', 'allergy': 'peanuts'}
+  after deleting 'allergy': {'name': 'Dilip'}
+
+SHIP THIS: a bot that recalls a fact across a topic change, persists to disk, and can forget. Store -> outputs/act23_memory.json
+
+##############################################################################
+# act24_measure_your_app.py
+##############################################################################
+score: 0/5 = 0%
+
+======================================================================
+SHIP THIS: eval score 100% (good) vs 0% (after a bad change).
+The evals CAUGHT the regression (100% -> 0%).
+Observability: 10 calls logged | avg latency 1.86s | total response chars 717
+Call log -> outputs/act24_calls.log.jsonl
+
+##############################################################################
+# act25_capstone.py
+##############################################################################
+======================================================================
+CAPSTONE DEMO - Handbook Q&A Assistant
+======================================================================
+
+You: Hi, my name is Dilip. How many annual leave days do I get?
+Bot: Hi Dilip, you accrue 18 days of paid annual leave per year [chunk 0].
+
+You: If I carry over 6 days and accrue 18, what's 6 + 18?
+Bot: (calculator) 6 + 18 = 24
+
+You: What's the parental leave policy?
+Bot: It's not in the handbook.
+
+2 calls logged | avg latency 1.19s | total response chars 94
+Shipped: CAPSTONE.md + call log outputs/act25_calls.log.jsonl
+
+============================================================
+SUMMARY
+============================================================
+  [OK]    act17_first_api_call.py
+  [OK]    act18_make_it_do_something.py
+  [OK]    act19_chat_with_pdf.py
+  [OK]    act20_ground_the_truth.py
+  [OK]    act21_extraction_pipeline.py
+  [OK]    act22_mini_agent.py
+  [OK]    act23_memory.py
+  [OK]    act24_measure_your_app.py
+  [OK]    act25_capstone.py
+
+  ok=9  quota-blocked=0  error=0  (of 9 run)
+

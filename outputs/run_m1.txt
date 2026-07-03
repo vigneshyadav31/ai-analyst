@@ -1,0 +1,157 @@
+﻿
+##############################################################################
+# act01_interrogate_titanic.py
+##############################################################################
+=> Fare doesn't save you; CLASS does. Fare just labels your class. Classic confounding.
+
+======================================================================
+SHIP THIS - five insights
+======================================================================
+1. Sex was the single biggest driver: 74% of women survived vs 19% of men ('women and children first' was real).
+2. Class mattered almost as much: 63% (1st) -> 47% (2nd) -> 24% (3rd).
+3. Sex and class COMPOUND: women in 1st class 97% vs men in 3rd class 14% - a 83-point gap.
+4. Children (<=12) survived more than adults (58% vs 40%); old age was a disadvantage.
+5. Travelling alone hurt: 30% of solo travellers survived vs 51% of those with family aboard.
+
+SURPRISING FINDING: more company is NOT always better - survival peaks at family size 2-4 then DROPS for large families (hard to evacuate everyon
+
+##############################################################################
+# act02_predict_house_price.py
+##############################################################################
+Gain from 2 new features: RMSE 0.5043 -> 0.4729 (+6.2% on the held-out test set)
+
+======================================================================
+SHIP THIS
+======================================================================
+- Trained model: RandomForest, proper 80/20 train/test split
+- Test RMSE: $50,429  (typical prediction is off by ~this much)
+- Top-5 drivers: MedInc, Latitude, Longitude, AveOccup, HouseAge
+- Boss mode: 2 engineered features cut RMSE by 6.2%
+
+##############################################################################
+# act03_predict_churn.py
+##############################################################################
+5150-ITWWB    99%  month-to-month contract, new (3 mo tenure), high bill ($95/mo)
+
+Saved call-list -> outputs/act03_call_first_list.csv
+
+SHIP THIS: classifier + confusion matrix + a reasoned 'call these first' list. Done.
+C:\Users\DILIP KUMAR\OneDrive\Documents\namasthejs\activities\act03_predict_churn.py:35: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+See https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+  cat = X.select_dtypes("object").columns.tolist()
+
+##############################################################################
+# act04_catch_the_cheater.py
+##############################################################################
+After removing the leak:  test accuracy = 78.0%  (5-fold CV 81.5%)
+
+======================================================================
+SHIP THIS
+======================================================================
+- Leaking feature:   lifeboat_seat (a field only filled in AFTER the outcome)
+- Honest accuracy:   78.0%  (down from the fake 94.2%)
+- Why leakage fools us: the model 'predicts' using information that wouldn't
+  exist yet at decision time, so the test score is a fantasy that won't hold live.
+
+BOSS MODE - the check that would have caught it:
+  For every feature ask TWO questions before training:
+   (1) Would I genuinely know this value at the moment I make the prediction?
+   (2) Is its correlation with the target implausibly high (a near-perfect single feature)?
+  A 'yes' to (2) plus a 'no' to (1) = leakage. Drop
+
+##############################################################################
+# act05_segment_customers.py
+##############################################################################
+Elbow flattens and silhouette peaks at k=5 -> use 5 clusters.
+
+======================================================================
+SHIP THIS - 5 named segments
+======================================================================
+
+[Standard Mainstream]  (n=81)
+  persona:  ~$55k income, spend score 50/100
+  move:     Steady offers + cross-sell to nudge spend up
+
+[Premium Loyalists]  (n=39)
+  persona:  ~$87k income, spend score 82/100
+  move:     VIP perks + early access to new arrivals
+
+[Aspirational Spenders]  (n=22)
+  persona:  ~$26k income, spend score 79/100
+  move:     Installment / BNPL offers + loyalty points
+
+[Cautious Affluent]  (n=35)
+  persona:  ~$88k income, spend score 17/100
+  move:     Premium bundles + 'worth it' messaging to unlock spend
+
+[Budget Minimalists]  (n=23)
+  persona:  ~$26k income, spend scor
+
+##############################################################################
+# act06_feature_duel.py
+##############################################################################
++ is_new_highbill          AUC = 0.8397  (-0.0005)
+
+======================================================================
+SHIP THIS - before / after table
+======================================================================
+  model                   features                   test AUC
+  Logistic Regression     raw features                 0.8402
+  Logistic Regression     + engineered features        0.8453
+  Random Forest (fancy)   raw features                 0.8134
+
+  Engineering lifted the SAME model by +0.0051 AUC (+0.6%).
+  Simple model + good features (0.8453) BEATS the fancy model on raw data (0.8134).
+  Single most valuable feature: 'monthly_to_total_ratio' (+0.0067 AUC on its own).
+
+Saved chart -> charts/act06_feature_duel.png
+C:\Users\DILIP KUMAR\OneDrive\Documents\namasthejs\activities\act06_featur
+
+##############################################################################
+# act07_data_to_decision.py
+##############################################################################
+Korea, Dem. Rep.       lifeExp 67  vs expected 58  (gap +9.2 yrs)
+  Syria                  lifeExp 74  vs expected 65  (gap +9.1 yrs)
+
+SHIP THIS -> outputs/act07_decision_memo.md  (one-page memo + chart act07_decision.png)
+C:\Users\DILIP KUMAR\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\utils\validation.py:2827: UserWarning: X does not have valid feature names, but LinearRegression was fitted with feature names
+  warnings.warn(
+
+##############################################################################
+# act08_forecast.py
+##############################################################################
+Trend vs seasonality: a clear upward TREND (travel grew ~3x over the decade), with a repeating SEASONAL spike every Jul (summer) and a dip in Nov.
+
+SHIP THIS: 30-month forecast chart + held-out error (RMSE 32, MAPE 6.4%) + the trend-vs-seasonality split. Done.
+
+##############################################################################
+# act09_recommender.py
+##############################################################################
+Using 1297 movies x 610 users for the model.
+
+======================================================================
+SHIP THIS - top-5 recs, each with a one-line reason
+======================================================================
+
+[Typical user]
+User 1 loved: Usual Suspects, The (1995) | Seven (a.k.a. Se7en) (1995) | Bottle Rocket (1996)
+   -> Ferris Bueller's Day Off (1986)                (because you liked 'Ghostbusters (a.k.a. Ghost Bus')
+   -> Die Hard (1988)                                (because you liked 'Indiana Jones and the Last Cru')
+   -> Breakfast Club, The (1985)                     (because you liked 'Indiana Jones and the Temple o')
+   -> Fifth Element, The (1997)                      (because you liked 'Indiana Jones and the Temple o')
+   -> Sixth Sense, The (1999)
+
+============================================================
+SUMMARY
+============================================================
+  [OK]    act01_interrogate_titanic.py
+  [quota] act02_predict_house_price.py
+  [OK]    act03_predict_churn.py
+  [OK]    act04_catch_the_cheater.py
+  [OK]    act05_segment_customers.py
+  [OK]    act06_feature_duel.py
+  [OK]    act07_data_to_decision.py
+  [OK]    act08_forecast.py
+  [OK]    act09_recommender.py
+
+  ok=8  quota-blocked=1  error=0  (of 9 run)

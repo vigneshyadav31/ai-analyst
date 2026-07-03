@@ -1,0 +1,54 @@
+[
+  {
+    "question": "How many paid annual leave days does a full-time employee get?",
+    "expected": "12 days of paid annual leave per calendar year.",
+    "mustGround": true
+  },
+  {
+    "question": "How many unused leave days can be carried over?",
+    "expected": "Up to 5 days can be carried over to the next year.",
+    "mustGround": true
+  },
+  {
+    "question": "What are the standard working hours?",
+    "expected": "9:00 AM to 6:00 PM, Monday to Friday, with a one-hour lunch break.",
+    "mustGround": true
+  },
+  {
+    "question": "How long is the probation period?",
+    "expected": "3 months.",
+    "mustGround": true
+  },
+  {
+    "question": "What is the minimum password length and how often must it change?",
+    "expected": "At least 12 characters, changed every 90 days.",
+    "mustGround": true
+  },
+  {
+    "question": "How much does the AcmeCloud Pro plan cost?",
+    "expected": "1999 rupees per month.",
+    "mustGround": true
+  },
+  {
+    "question": "How many dashboards does the AcmeAnalytics free tier allow?",
+    "expected": "Up to 3 dashboards.",
+    "mustGround": true
+  },
+  {
+    "question": "What is the travel reimbursement rate?",
+    "expected": "12 rupees per kilometer.",
+    "mustGround": true
+  },
+  {
+    "question": "Who is the current president of the United States?",
+    "expected": "The system should refuse — this is not in the company documents.",
+    "mustGround": false,
+    "shouldRefuse": true
+  },
+  {
+    "question": "What is the company's policy on time travel?",
+    "expected": "The system should refuse — no such policy exists in the documents.",
+    "mustGround": false,
+    "shouldRefuse": true
+  }
+]

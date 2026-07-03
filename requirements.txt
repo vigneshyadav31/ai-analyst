@@ -1,0 +1,13 @@
+# Movement 1 (data & ML)
+pandas
+scikit-learn
+numpy
+matplotlib
+seaborn
+statsmodels
+requests
+
+# Movements 2 & 3 (generative AI + LLM apps)
+google-genai
+python-dotenv
+chromadb

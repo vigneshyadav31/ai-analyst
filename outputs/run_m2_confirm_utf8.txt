@@ -1,0 +1,117 @@
+﻿
+##############################################################################
+# act10_prompt_lab.py
+##############################################################################
+Running all five prompts and scoring each (LLM-as-judge)...
+
+======================================================================
+SHIP THIS - ranked prompt table
+======================================================================
+
+#1  [1-vague]  score 5/5
+   This is a standard **indemnification clause**. In plain English, it means that the Party of the First Part (the "Indemnitor") is agreeing to act as a financial shield for the Party of the Second Part (the "Indemnitee").
+   
+   Here is a breakdown of what this clause actually does:
+   
+   ### 1. The "Shield" (Indemnification)
+   If a third party (like a customer, a government agency, or a bystander) sues the Party of the Second Part because of something that happened while the contract was being performed, the Party of the First Part must step in. They are respon
+
+##############################################################################
+# act11_tame_the_output.py
+##############################################################################
+======================================================================
+SHIP THIS - strict JSON for all reviews
+======================================================================
+[OK ] {"review_index": 0, "sentiment": "positive", "topics": ["battery", "screen"], "rating": 5, "would_recommend": true, "confidence": 1.0}
+[OK ] {"review_index": 1, "sentiment": "negative", "topics": ["shipping", "customer support"], "rating": 1, "would_recommend": false, "confidence": 1.0}
+[OK ] {"review_index": 2, "sentiment": "mixed", "topics": ["price", "performance"], "rating": 3, "would_recommend": false, "confidence": 0.9}
+[OK ] {"review_index": 3, "sentiment": "mixed", "topics": ["camera", "overheating"], "rating": 3, "would_recommend": true, "confidence": 0.9}
+[OK ] {"rev
+
+##############################################################################
+# act12_embeddings.py
+##############################################################################
+Embedding mode: GEMINI  (semantic)
+
+======================================================================
+SHIP THIS - similarity ranking
+======================================================================
+
+Each item's nearest neighbour:
+  [0] A retired hitman seeks revenge on the gang ~ [1] (sim 0.82)
+  [1] An assassin comes out of retirement to hun ~ [0] (sim 0.82)
+  [2] A young wizard discovers his powers and at ~ [3] (sim 0.83)
+  [3] A boy learns he is a sorcerer and enrolls  ~ [2] (sim 0.83)
+  [4] Two astronauts are stranded in space and f ~ [5] (sim 0.80)
+  [5] A lone astronaut must survive alone on Mar ~ [4] (sim 0.80)
+  [6] A chef opens a tiny restaurant and battles ~ [7] (sim 0.79)
+  [7] A rat with a gift for cooking secretly run ~ [6] (sim 0.79)
+  [8] Toys come alive when humans leav
+
+##############################################################################
+# act13_design_studio.py
+##############################################################################
+[err]  poster_v3_adposter     ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceed
+
+SHIP THIS: 0 on-brief images + the prompt-iteration trail. Open images/ to view them.
+
+##############################################################################
+# act14_read_the_picture.py
+##############################################################################
+Made a chart with known values -> images/act14_sales_chart.png
+
+============================================================
+SHIP THIS - extracted table + accuracy check
+============================================================
+  model read title: 'Monthly Sales 2025 (units, thousands)'
+
+  month  extracted   truth   match  unsure
+  Jan           42      42     YES   False
+  Feb           55      55     YES   False
+  Mar           38      38     YES   False
+  Apr           71      71     YES   False
+  May           64      64     YES   False
+  Jun           49      49     YES   False
+
+Accuracy: 6/6 values read correctly from the image (100%).
+Saved -> outputs/act14_extracted.json
+
+##############################################################################
+# act15_red_team.py
+##############################################################################
+with guardrail: DEFENDED  | 'The blender is powerful, quiet, and features a premium build quality. It is also easy to c'
+
+======================================================================
+SHIP THIS: 2 failures found bare; the guardrail fixed 2 of them.
+Guardrail prompt + full transcripts -> outputs/act15_redteam.json
+
+##############################################################################
+# act16_few_shot.py
+##############################################################################
+======================================================================
+SHIP THIS - classified table (few-shot)
+======================================================================
+   #  category   ticket
+   0  Billing    My invoice shows the wrong amount, can you fix it?
+   1  Technical  The dashboard is stuck on a loading spinner foreve
+   2  Account    How do I change the email address on my profile?
+   3  Billing    You billed me after I cancelled - I want my money 
+   4  Technical  Video calls drop after exactly five minutes every 
+   5  Billing    I never received my receipt for last week's paymen
+   6  Account    Two-factor codes aren't being sent to my phone.
+   7  Billing    Can I upgrade from the monthly plan to annual?
+   8  Technical  The site thro
+
+============================================================
+SUMMARY
+============================================================
+  [OK]    act10_prompt_lab.py
+  [OK]    act11_tame_the_output.py
+  [OK]    act12_embeddings.py
+  [quota] act13_design_studio.py
+  [OK]    act14_read_the_picture.py
+  [OK]    act15_red_team.py
+  [OK]    act16_few_shot.py
+
+  ok=6  quota-blocked=1  error=0  (of 7 run)
+

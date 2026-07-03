@@ -1,0 +1,68 @@
+﻿
+##############################################################################
+# act21_extraction_pipeline.py
+##############################################################################
+broken.txt   -> FLAGGED (not a valid invoice)  vendor=None total=0
+
+============================================================
+SHIP THIS: 4 docs -> 1 clean CSV (3 valid invoices).
+Flagged (couldn't parse as invoice): ['broken.txt']
+Saved -> outputs/act21_invoices.csv
+
+##############################################################################
+# act22_mini_agent.py
+##############################################################################
+Final Answer: 54393624
+======================================================================
+SHIP THIS: agent answered a multi-step question via 2+ tools.
+Final Answer: 54393624
+
+##############################################################################
+# act23_memory.py
+##############################################################################
+reloaded facts from disk: {'name': 'Dilip', 'allergy': 'peanuts'}
+  after deleting 'allergy': {'name': 'Dilip'}
+
+SHIP THIS: a bot that recalls a fact across a topic change, persists to disk, and can forget. Store -> outputs/act23_memory.json
+
+##############################################################################
+# act24_measure_your_app.py
+##############################################################################
+score: 5/5 = 100%
+
+======================================================================
+SHIP THIS: eval score 100% (good) vs 100% (after a bad change).
+The evals did NOT catch the regression (100% -> 100%).
+Observability: 10 calls logged | avg latency 6.16s | total response chars 578
+Call log -> outputs/act24_calls.log.jsonl
+
+##############################################################################
+# act25_capstone.py
+##############################################################################
+======================================================================
+CAPSTONE DEMO - Handbook Q&A Assistant
+======================================================================
+
+You: Hi, my name is Dilip. How many annual leave days do I get?
+Bot: Hi Dilip, you accrue 18 days of paid annual leave per year [chunk 0].
+Traceback (most recent call last):
+  File "C:\Users\DILIP KUMAR\OneDrive\Documents\namasthejs\activities\act25_capstone.py", line 95, in <module>
+    chat() if "--chat" in sys.argv else demo()
+                                        ~~~~^^
+  File "C:\Users\DILIP KUMAR\OneDrive\Documents\namasthejs\activities\act25_capstone.py", line 72, in demo
+    print(f"\nYou: {q}\nBot: {bot.ask(q)}")
+                              ~~~~~~~^^^
+  File "C:\Users\DILIP KUMAR\OneDrive\Documents\namasthejs\activities\act25_capstone.py", line 38, in ask
+    return f"(calculator) {calc.group(1).strip()} = {tools.calculator(calc.group(1))['result']}"
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+
+============================================================
+SUMMARY
+============================================================
+  [OK]    act21_extraction_pipeline.py
+  [OK]    act22_mini_agent.py
+  [OK]    act23_memory.py
+  [OK]    act24_measure_your_app.py
+  [ERR]   act25_capstone.py
+
+  ok=4  quota-blocked=0  error=1  (of 5 run)

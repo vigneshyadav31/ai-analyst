@@ -1,0 +1,35 @@
+{
+  "title": "Monthly Sales 2025 (units, thousands)",
+  "rows": [
+    {
+      "label": "Jan",
+      "value": 42,
+      "unsure": false
+    },
+    {
+      "label": "Feb",
+      "value": 55,
+      "unsure": false
+    },
+    {
+      "label": "Mar",
+      "value": 38,
+      "unsure": false
+    },
+    {
+      "label": "Apr",
+      "value": 71,
+      "unsure": false
+    },
+    {
+      "label": "May",
+      "value": 64,
+      "unsure": false
+    },
+    {
+      "label": "Jun",
+      "value": 49,
+      "unsure": false
+    }
+  ]
+}

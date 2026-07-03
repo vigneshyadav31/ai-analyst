@@ -1,0 +1,66 @@
+{
+  "few_shot": [
+    {
+      "index": 0,
+      "category": "Billing"
+    },
+    {
+      "index": 1,
+      "category": "Technical"
+    },
+    {
+      "index": 2,
+      "category": "Account"
+    },
+    {
+      "index": 3,
+      "category": "Billing"
+    },
+    {
+      "index": 4,
+      "category": "Technical"
+    },
+    {
+      "index": 5,
+      "category": "Billing"
+    },
+    {
+      "index": 6,
+      "category": "Account"
+    },
+    {
+      "index": 7,
+      "category": "Billing"
+    },
+    {
+      "index": 8,
+      "category": "Technical"
+    },
+    {
+      "index": 9,
+      "category": "Billing"
+    },
+    {
+      "index": 10,
+      "category": "Account"
+    },
+    {
+      "index": 11,
+      "category": "Technical"
+    },
+    {
+      "index": 12,
+      "category": "Billing"
+    },
+    {
+      "index": 13,
+      "category": "Technical"
+    },
+    {
+      "index": 14,
+      "category": "Account"
+    }
+  ],
+  "few_acc": 1.0,
+  "zero_acc": 1.0
+}

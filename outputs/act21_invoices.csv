@@ -1,0 +1,5 @@
+file,vendor,date,total,currency,n_line_items,parse_ok
+inv_001.txt,ACME Corp,2025-03-14,575,INR,2,True
+inv_002.txt,Bright Supplies Ltd,2025-04-19,944,INR,1,True
+inv_003.txt,TechMart,2025-05-02,2497,,3,True
+broken.txt,,,0,,0,False

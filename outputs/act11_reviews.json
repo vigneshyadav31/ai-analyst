@@ -1,0 +1,110 @@
+[
+  {
+    "review_index": 0,
+    "sentiment": "positive",
+    "topics": [
+      "battery",
+      "screen"
+    ],
+    "rating": 5,
+    "would_recommend": true,
+    "confidence": 1.0
+  },
+  {
+    "review_index": 1,
+    "sentiment": "negative",
+    "topics": [
+      "product condition",
+      "customer support"
+    ],
+    "rating": 1,
+    "would_recommend": false,
+    "confidence": 1.0
+  },
+  {
+    "review_index": 2,
+    "sentiment": "mixed",
+    "topics": [
+      "price",
+      "performance"
+    ],
+    "rating": 3,
+    "would_recommend": false,
+    "confidence": 0.9
+  },
+  {
+    "review_index": 3,
+    "sentiment": "mixed",
+    "topics": [
+      "camera",
+      "overheating"
+    ],
+    "rating": 3,
+    "would_recommend": true,
+    "confidence": 0.9
+  },
+  {
+    "review_index": 4,
+    "sentiment": "mixed",
+    "topics": [
+      "setup",
+      "manual"
+    ],
+    "rating": 3,
+    "would_recommend": true,
+    "confidence": 0.9
+  },
+  {
+    "review_index": 5,
+    "sentiment": "unsure",
+    "topics": [
+      "boot time"
+    ],
+    "rating": 1,
+    "would_recommend": false,
+    "confidence": 0.3
+  },
+  {
+    "review_index": 6,
+    "sentiment": "positive",
+    "topics": [
+      "shipping"
+    ],
+    "rating": 5,
+    "would_recommend": true,
+    "confidence": 1.0
+  },
+  {
+    "review_index": 7,
+    "sentiment": "negative",
+    "topics": [
+      "charging",
+      "reliability"
+    ],
+    "rating": 1,
+    "would_recommend": false,
+    "confidence": 1.0
+  },
+  {
+    "review_index": 8,
+    "sentiment": "mixed",
+    "topics": [
+      "sound quality",
+      "bass"
+    ],
+    "rating": 3,
+    "would_recommend": true,
+    "confidence": 0.9
+  },
+  {
+    "review_index": 9,
+    "sentiment": "mixed",
+    "topics": [
+      "design",
+      "battery life"
+    ],
+    "rating": 3,
+    "would_recommend": false,
+    "confidence": 1.0
+  }
+]
